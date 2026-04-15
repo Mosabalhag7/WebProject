@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Learn Languages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🌍 Learn Languages</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="form.html" class="nav-link active">Sign Up</a></li>
+                <li><a href="courses.html" class="nav-link">My Courses</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sign Up Form Section -->
+    <section class="signup-section">
+        <div class="signup-container">
+            <h1>Join Our Learning Community</h1>
+            <p class="signup-subtitle">Complete the form below to start your language learning journey</p>
+
+            <form class="signup-form" id="signupForm">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h2 class="section-title">Personal Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" name="age" min="10" max="120" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+20 123 456 7890" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <!-- Course Selection -->
+                <div class="form-section">
+                    <h2 class="section-title">Select Courses You Want to Learn</h2>
+                    <p class="section-subtitle">Choose one or more languages to begin your journey</p>
+
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="english" name="courses" value="English">
+                            <label for="english" class="checkbox-label">
+                                <span class="checkbox-icon">🇬🇧</span>
+                                <span class="checkbox-text">English (120 Hours)</span>
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="spanish" name="courses" value="Spanish">
+                            <label for="spanish" class="checkbox-label">
+                                <span class="checkbox-icon">🇪🇸</span>
+                                <span class="checkbox-text">Spanish (100 Hours)</span>
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="french" name="courses" value="French">
+                            <label for="french" class="checkbox-label">
+                                <span class="checkbox-icon">🇫🇷</span>
+                                <span class="checkbox-text">French (110 Hours)</span>
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="german" name="courses" value="German">
+                            <label for="german" class="checkbox-label">
+                                <span class="checkbox-icon">🇩🇪</span>
+                                <span class="checkbox-text">German (115 Hours)</span>
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="japanese" name="courses" value="Japanese">
+                            <label for="japanese" class="checkbox-label">
+                                <span class="checkbox-icon">🇯🇵</span>
+                                <span class="checkbox-text">Japanese (150 Hours)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn submit-btn-large">Complete Sign Up</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Musaab for Learning Languages. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const fullName = document.getElementById('fullName').value;
+            const age = document.getElementById('age').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            
+            // Get selected courses
+            const courseCheckboxes = document.querySelectorAll('input[name="courses"]:checked');
+            const selectedCourses = Array.from(courseCheckboxes).map(cb => cb.value);
+            
+            // Store data in localStorage
+            localStorage.setItem('studentName', fullName);
+            localStorage.setItem('studentAge', age);
+            localStorage.setItem('studentPhone', phone);
+            localStorage.setItem('studentEmail', email);
+            localStorage.setItem('selectedCourses', JSON.stringify(selectedCourses));
+            
+            // Redirect to courses page
+            window.location.href = 'courses.html';
+        });
+    </script>
+</body>
+</html>

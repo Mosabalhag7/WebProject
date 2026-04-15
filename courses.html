@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses - Learn Languages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🌍 Learn Languages</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="form.html" class="nav-link">Sign Up</a></li>
+                <li><a href="courses.html" class="nav-link active">My Courses</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- My Courses Section -->
+    <section class="my-courses-section">
+        <div class="my-courses-container">
+            <!-- Student Info Card -->
+            <div class="student-info-card" id="studentInfo">
+                <h2>📚 Welcome, Student!</h2>
+                <p id="noDataMessage" class="no-data-message">
+                    You haven't signed up yet. <a href="form.html">Complete the form to get started!</a>
+                </p>
+            </div>
+
+            <!-- Selected Courses Section -->
+            <div class="selected-courses-section" id="coursesSection" style="display: none;">
+                <h2>Your Selected Courses</h2>
+                <div class="selected-courses-grid" id="coursesGrid">
+                    <!-- Courses will be inserted here by JavaScript -->
+                </div>
+
+                <div class="course-actions">
+                    <a href="form.html" class="action-btn">Change Selection</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Musaab for Learning Languages. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Course Data
+        const courseData = {
+            'English': {
+                icon: '🇬🇧',
+                hours: 120,
+                level: 'Beginner to Advanced',
+                description: 'Master the global language of business and communication with comprehensive lessons.'
+            },
+            'Spanish': {
+                icon: '🇪🇸',
+                hours: 100,
+                level: 'Beginner to Advanced',
+                description: 'Learn Spanish, spoken by 500+ million people around the world.'
+            },
+            'French': {
+                icon: '🇫🇷',
+                hours: 110,
+                level: 'Beginner to Advanced',
+                description: 'Discover the language of arts, culture, and diplomacy with our interactive course.'
+            },
+            'German': {
+                icon: '🇩🇪',
+                hours: 115,
+                level: 'Beginner to Advanced',
+                description: 'Master German, the language of innovation, science, and philosophy.'
+            },
+            'Japanese': {
+                icon: '🇯🇵',
+                hours: 150,
+                level: 'Beginner to Advanced',
+                description: 'Learn Japanese with cultural insights and practical conversation skills.'
+            }
+        };
+
+        // Load and display student information
+        function loadStudentInfo() {
+            const studentName = localStorage.getItem('studentName');
+            const studentAge = localStorage.getItem('studentAge');
+            const studentPhone = localStorage.getItem('studentPhone');
+            const studentEmail = localStorage.getItem('studentEmail');
+            const selectedCoursesStr = localStorage.getItem('selectedCourses');
+            const selectedCourses = selectedCoursesStr ? JSON.parse(selectedCoursesStr) : [];
+
+            const studentInfoDiv = document.getElementById('studentInfo');
+            const noDataMessage = document.getElementById('noDataMessage');
+            const coursesSection = document.getElementById('coursesSection');
+            const coursesGrid = document.getElementById('coursesGrid');
+
+            if (studentName && selectedCourses.length > 0) {
+                noDataMessage.style.display = 'none';
+                
+                // Create student info HTML
+                let studentHTML = `
+                    <div class="student-details">
+                        <h3>👤 Student Information</h3>
+                        <div class="student-info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Name:</span>
+                                <span class="info-value">${studentName}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Age:</span>
+                                <span class="info-value">${studentAge}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Phone:</span>
+                                <span class="info-value">${studentPhone}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value">${studentEmail}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="enrollment-info">
+                        <p class="enrollment-message">✅ Successfully enrolled in ${selectedCourses.length} course(s)!</p>
+                    </div>
+                `;
+                
+                studentInfoDiv.innerHTML = studentHTML;
+                coursesSection.style.display = 'block';
+
+                // Display selected courses
+                let coursesHTML = '';
+                let totalHours = 0;
+                
+                selectedCourses.forEach(courseName => {
+                    const course = courseData[courseName];
+                    if (course) {
+                        totalHours += course.hours;
+                        coursesHTML += `
+                            <div class="selected-course-card">
+                                <div class="course-header">
+                                    <div class="course-icon-large">${course.icon}</div>
+                                    <h3>${courseName}</h3>
+                                </div>
+                                <div class="course-body">
+                                    <p class="course-level">📊 Level: ${course.level}</p>
+                                    <p class="course-hours">⏱️ Duration: ${course.hours} Hours</p>
+                                    <p class="course-desc">${course.description}</p>
+                                </div>
+                                <div class="course-status">
+                                    <button class="btn-start">Start Course</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                coursesGrid.innerHTML = coursesHTML;
+
+                // Add total hours summary
+                const summaryHTML = `
+                    <div class="courses-summary">
+                        <div class="summary-stat">
+                            <span class="stat-label">Total Courses:</span>
+                            <span class="stat-value">${selectedCourses.length}</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="stat-label">Total Hours:</span>
+                            <span class="stat-value">${totalHours}</span>
+                        </div>
+                    </div>
+                `;
+                
+                coursesGrid.insertAdjacentHTML('beforebegin', summaryHTML);
+            }
+        }
+
+        // Load data when page loads
+        window.addEventListener('load', loadStudentInfo);
+    </script>
+</body>
+</html>
